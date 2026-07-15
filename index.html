@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>โจจอมใจ | 1,000 ชั่วโมง — แก๊ง TMD</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/3.4.1/tailwind.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Kanit:wght@300;400;500;600;700;800&family=Prompt:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0906;
+    --ink-2:#131109;
+    --gold:#c9a227;
+    --gold-light:#f0d796;
+    --gold-deep:#8a6c14;
+    --maroon:#6e1c26;
+    --maroon-light:#9c3040;
+    --rose:#d9a3ac;
+    --parchment:#e9dfc6;
+    --muted:#a89a78;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--parchment);
+    font-family:'Prompt', sans-serif;
+    overflow-x:hidden;
+  }
+  .font-display{font-family:'Kanit', sans-serif;}
+  .font-serif{font-family:'Playfair Display', serif;}
+
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:50; opacity:.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .vignette{
+    position:fixed; inset:0; pointer-events:none; z-index:40;
+    background:radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,.65) 100%);
+  }
+
+  .gold-text{
+    background:linear-gradient(115deg, var(--gold-deep) 10%, var(--gold-light) 35%, var(--gold) 55%, var(--gold-light) 75%, var(--gold-deep) 95%);
+    background-size:250% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:shimmer 7s linear infinite;
+  }
+  @keyframes shimmer{
+    0%{background-position:0% 50%;}
+    100%{background-position:250% 50%;}
+  }
+
+  .ember{
+    position:absolute; bottom:-10px; border-radius:50%;
+    background:radial-gradient(circle, var(--gold-light), var(--gold) 60%, transparent 70%);
+    opacity:0; filter:blur(.3px);
+    animation:rise linear infinite;
+  }
+  @keyframes rise{
+    0%{transform:translateY(0) translateX(0); opacity:0;}
+    8%{opacity:.85;}
+    100%{transform:translateY(-100vh) translateX(var(--drift,20px)); opacity:0;}
+  }
+
+  .hairline{ height:1px; background:linear-gradient(90deg, transparent, var(--gold) 50%, transparent); }
+  .hairline-v{ width:1px; background:linear-gradient(180deg, transparent, var(--gold) 50%, transparent); }
+
+  .card-noir{
+    background:linear-gradient(155deg, #16130c 0%, #0d0b07 100%);
+    border:1px solid rgba(201,162,39,.25);
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.03);
+  }
+
+  .stamp{
+    border:1.5px solid var(--gold);
+    color:var(--gold-light);
+    letter-spacing:.35em;
+  }
+
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .9s ease, transform .9s ease; }
+  .reveal.show{ opacity:1; transform:translateY(0); }
+
+  .pattern-strip{
+    height:14px;
+    background-image: repeating-linear-gradient(45deg, var(--gold) 0 6px, transparent 6px 12px);
+    opacity:.35;
+  }
+  .pattern-strip-maroon{
+    background-image: repeating-linear-gradient(45deg, var(--maroon-light) 0 6px, transparent 6px 12px);
+  }
+
+  .medallion{
+    filter: drop-shadow(0 0 18px rgba(201,162,39,.35));
+  }
+  .medallion-spin{
+    animation: spin 40s linear infinite;
+    transform-origin: 110px 110px;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg);} }
+
+  .glow-pulse{ animation: pulse 4s ease-in-out infinite; }
+  @keyframes pulse{
+    0%,100%{ opacity:.55; }
+    50%{ opacity:1; }
+  }
+
+  .ticket-notch::before, .ticket-notch::after{
+    content:""; position:absolute; width:22px; height:22px; background:var(--ink); border-radius:50%;
+    top:50%; transform:translateY(-50%);
+  }
+  .ticket-notch::before{ left:-11px; }
+  .ticket-notch::after{ right:-11px; }
+
+  ::selection{ background:var(--gold); color:#0a0906; }
+
+  @media (prefers-reduced-motion: reduce){
+    .gold-text, .ember, .medallion-spin, .glow-pulse{ animation:none !important; }
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<!-- floating embers -->
+<div id="embers" class="fixed inset-0 pointer-events-none z-30"></div>
+
+<!-- ============ HERO ============ -->
+<section class="relative min-h-screen flex flex-col items-center justify-center px-6 text-center overflow-hidden">
+  <div class="absolute inset-0 -z-10" style="background:
+      radial-gradient(ellipse 60% 50% at 50% 20%, rgba(201,162,39,.14), transparent 60%),
+      radial-gradient(ellipse 70% 60% at 50% 100%, rgba(110,28,38,.25), transparent 60%);"></div>
+
+  <p class="stamp font-display text-[11px] md:text-xs uppercase mb-8 opacity-80">แก๊ง T M D — บันทึกเกียรติยศ</p>
+
+  <!-- medallion -->
+  <svg viewBox="0 0 220 220" class="w-32 h-32 md:w-40 md:h-40 mb-6 medallion">
+    <g class="medallion-spin">
+      <circle cx="110" cy="110" r="100" fill="none" stroke="url(#g1)" stroke-width="1.5"/>
+      <circle cx="110" cy="110" r="90" fill="none" stroke="url(#g1)" stroke-width="1" stroke-dasharray="2 6"/>
+      <text font-family="Kanit" font-size="12" letter-spacing="5" fill="#f0d796">
+        <textPath href="#circlePath" startOffset="0%">โจจอมใจ • หัวหน้าแก๊ง TMD • ครบ 1,000 ชั่วโมง •</textPath>
+      </text>
+      <path id="circlePath" d="M 110,110 m -78,0 a 78,78 0 1,1 156,0 a 78,78 0 1,1 -156,0" fill="none"/>
+    </g>
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#8a6c14"/>
+        <stop offset="50%" stop-color="#f0d796"/>
+        <stop offset="100%" stop-color="#8a6c14"/>
+      </linearGradient>
+    </defs>
+    <!-- inner crown over rice basket -->
+    <g transform="translate(110,112)">
+      <path d="M-30,18 L-30,-4 L-18,10 L-8,-14 L0,4 L8,-14 L18,10 L30,-4 L30,18 Z" fill="none" stroke="#f0d796" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M-24,22 L24,22 L20,34 L-20,34 Z" fill="none" stroke="#c9a227" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="-30" cy="-4" r="3" fill="#f0d796"/>
+      <circle cx="0" cy="4" r="3.4" fill="#f0d796"/>
+      <circle cx="30" cy="-4" r="3" fill="#f0d796"/>
+    </g>
+  </svg>
+
+  <h1 class="font-serif italic text-7xl md:text-[9rem] leading-none gold-text font-black">1,000</h1>
+  <p class="font-display text-xl md:text-3xl tracking-[0.3em] uppercase mt-2 text-[var(--parchment)]">ชั่วโมง</p>
+
+  <div class="hairline w-40 my-8"></div>
+
+  <h2 class="font-display font-bold text-3xl md:text-5xl text-[var(--gold-light)] tracking-wide">โจจอมใจ</h2>
+  <p class="font-display text-sm md:text-base tracking-[0.25em] text-[var(--muted)] uppercase mt-3">หัวหน้าแก๊ง TMD · หมอประจำแก๊ง</p>
+
+  <p class="max-w-md mt-8 text-sm md:text-base text-[var(--muted)] leading-relaxed">
+    ผ่านมาแล้วนับพันชั่วโมง บนถนนที่ไม่มีใครให้อภัยง่ายๆ<br>
+    แต่หัวใจของหัวหน้าคนนี้ ยังอ่อนโยนเหมือนข้าวเหนียวนึ่งใหม่
+  </p>
+
+  <a href="#dossier" class="mt-14 group inline-flex items-center gap-3 font-display text-xs tracking-[0.3em] uppercase text-[var(--gold)] hover:text-[var(--gold-light)] transition">
+    เปิดแฟ้มประวัติ
+    <span class="w-8 h-[1px] bg-[var(--gold)] group-hover:w-12 transition-all"></span>
+  </a>
+</section>
+
+<!-- ============ DOSSIER / ID CARD ============ -->
+<section id="dossier" class="relative py-28 px-6">
+  <div class="max-w-4xl mx-auto reveal">
+    <div class="flex items-center gap-4 mb-14 justify-center">
+      <div class="hairline flex-1 max-w-[80px]"></div>
+      <span class="font-display text-xs tracking-[0.4em] uppercase text-[var(--gold)]">แฟ้มประวัติหัวหน้า</span>
+      <div class="hairline flex-1 max-w-[80px]"></div>
+    </div>
+
+    <div class="card-noir rounded-sm p-8 md:p-14 relative">
+      <div class="absolute top-6 right-6 stamp px-3 py-1 text-[10px] rotate-6 opacity-70">TMD FILE</div>
+
+      <div class="grid md:grid-cols-[auto,1fr] gap-10 md:gap-16 items-start">
+        <!-- monogram plate -->
+        <div class="mx-auto md:mx-0">
+          <div class="w-40 h-40 md:w-48 md:h-48 rounded-full border border-[var(--gold)]/40 flex items-center justify-center relative glow-pulse"
+               style="background:radial-gradient(circle at 40% 30%, rgba(201,162,39,.18), transparent 65%);">
+            <span class="font-serif italic text-6xl md:text-7xl gold-text">จ</span>
+            <div class="absolute inset-0 rounded-full border border-dashed border-[var(--gold)]/25"></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-2xl md:text-3xl text-[var(--gold-light)] mb-1">โจจอมใจ</h3>
+          <p class="text-[var(--muted)] text-sm mb-8 tracking-wide">รหัสแก๊ง: TMD-001 · สถานะ: ครบรอบ 1,000 ชั่วโมง</p>
+
+          <dl class="grid sm:grid-cols-2 gap-x-8 gap-y-6 text-sm">
+            <div>
+              <dt class="font-display uppercase tracking-[0.2em] text-[10px] text-[var(--gold)] mb-1">สังกัด</dt>
+              <dd class="text-[var(--parchment)]">แก๊ง TMD</dd>
+            </div>
+            <div>
+              <dt class="font-display uppercase tracking-[0.2em] text-[10px] text-[var(--gold)] mb-1">บ้านเกิด</dt>
+              <dd class="text-[var(--parchment)]">จังหวัดร้อยเอ็ด ภาคอีสาน</dd>
+            </div>
+            <div>
+              <dt class="font-display uppercase tracking-[0.2em] text-[10px] text-[var(--gold)] mb-1">อาชีพในแก๊ง</dt>
+              <dd class="text-[var(--parchment)]">หมอประจำแก๊ง — ผู้เยียวยาให้ทุกคน</dd>
+            </div>
+            <div>
+              <dt class="font-display uppercase tracking-[0.2em] text-[10px] text-[var(--gold)] mb-1">จุดเด่น</dt>
+              <dd class="text-[var(--parchment)]">ภายนอกดุ ภายในใจดีที่สุดในแก๊ง</dd>
+            </div>
+          </dl>
+
+          <p class="mt-8 text-sm leading-relaxed text-[var(--muted)] border-l-2 border-[var(--gold)]/40 pl-4">
+            เคยผ่านโลกที่แข็งกร้าวมาก่อน แต่วันนี้เลือกวางมีดแล้วหยิบเข็มฉีดยา
+            รักษาทุกคนในแก๊งด้วยสองมือเดิม — มือที่เคยต่อยตี วันนี้กลายเป็นมือที่ช่วยชีวิต
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pattern-strip"></div>
+
+<!-- ============ HOBBY: STICKY RICE ROAD TRIP ============ -->
+<section class="relative py-28 px-6 overflow-hidden">
+  <div class="absolute inset-0 -z-10" style="background:radial-gradient(ellipse 60% 50% at 50% 50%, rgba(110,28,38,.18), transparent 65%);"></div>
+
+  <div class="max-w-5xl mx-auto reveal">
+    <div class="text-center mb-16">
+      <p class="font-display text-xs tracking-[0.4em] uppercase text-[var(--gold)] mb-4">งานอดิเรกหัวหน้า</p>
+      <h3 class="font-serif italic text-4xl md:text-6xl text-[var(--gold-light)]">จกข้าวเหนียว ล่องอีสาน</h3>
+      <p class="text-[var(--muted)] max-w-lg mx-auto mt-5 text-sm md:text-base leading-relaxed">
+        ไม่มีวันไหนที่ออกจากบ้านโดยไม่มีกระติบข้าวเหนียวติดมือ
+        ตะเวนทั่วอีสาน จากร้อยเอ็ดถึงทุกซอกทุกมุม ที่ไหนมีลาบ มีก้อย ที่นั่นมีหัวหน้า
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="card-noir rounded-sm p-8 text-center">
+        <svg viewBox="0 0 100 100" class="w-16 h-16 mx-auto mb-5">
+          <path d="M20 45 Q20 30 50 28 Q80 30 80 45 L74 80 Q50 90 26 80 Z" fill="none" stroke="#c9a227" stroke-width="2.5"/>
+          <path d="M20 45 Q50 55 80 45" fill="none" stroke="#c9a227" stroke-width="1.5"/>
+          <path d="M25 55 Q50 64 75 55" fill="none" stroke="#c9a227" stroke-width="1.2" opacity=".7"/>
+          <path d="M28 66 Q50 74 72 66" fill="none" stroke="#c9a227" stroke-width="1.2" opacity=".5"/>
+          <path d="M38 28 Q50 14 62 28" fill="none" stroke="#f0d796" stroke-width="2.5"/>
+        </svg>
+        <h4 class="font-display font-semibold text-[var(--gold-light)] mb-2">กระติบคู่ใจ</h4>
+        <p class="text-xs text-[var(--muted)] leading-relaxed">ไปไหนไปด้วย เหมือนอาวุธประจำกาย แต่กินได้และอิ่มท้อง</p>
+      </div>
+      <div class="card-noir rounded-sm p-8 text-center">
+        <svg viewBox="0 0 100 100" class="w-16 h-16 mx-auto mb-5">
+          <path d="M50 15 L58 40 L84 40 L63 55 L71 80 L50 65 L29 80 L37 55 L16 40 L42 40 Z" fill="none" stroke="#c9a227" stroke-width="2"/>
+        </svg>
+        <h4 class="font-display font-semibold text-[var(--gold-light)] mb-2">ร้อยเอ็ด บ้านเกิด</h4>
+        <p class="text-xs text-[var(--muted)] leading-relaxed">จุดเริ่มต้นของทุกเรื่องราว ที่ที่หัวใจนักเลงยังอ่อนโยนอยู่เสมอ</p>
+      </div>
+      <div class="card-noir rounded-sm p-8 text-center">
+        <svg viewBox="0 0 100 100" class="w-16 h-16 mx-auto mb-5">
+          <path d="M50 20 C30 20 20 35 20 50 C20 68 35 82 50 88 C65 82 80 68 80 50 C80 35 70 20 50 20 Z" fill="none" stroke="#c9a227" stroke-width="2"/>
+          <circle cx="50" cy="48" r="10" fill="none" stroke="#f0d796" stroke-width="1.8"/>
+        </svg>
+        <h4 class="font-display font-semibold text-[var(--gold-light)] mb-2">ตะเวนทั่วแดนอีสาน</h4>
+        <p class="text-xs text-[var(--muted)] leading-relaxed">ทุกจังหวัด ทุกตลาดนัด คือจุดหมายของการออกเดินทาง</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pattern-strip pattern-strip-maroon"></div>
+
+<!-- ============ BUNNY GIRL ============ -->
+<section class="relative py-28 px-6 overflow-hidden">
+  <div class="absolute inset-0 -z-10" style="background:radial-gradient(ellipse 55% 45% at 50% 40%, rgba(217,163,172,.10), transparent 65%);"></div>
+
+  <div class="max-w-3xl mx-auto text-center reveal">
+    <p class="font-display text-xs tracking-[0.4em] uppercase text-[var(--rose)] mb-4">เคียงข้างหัวใจนักเลง</p>
+    <h3 class="font-serif italic text-4xl md:text-6xl mb-8" style="color:var(--rose);">Bunny Girl</h3>
+
+    <div class="relative inline-block mb-8">
+      <svg viewBox="0 0 160 160" class="w-32 h-32 md:w-36 md:h-36 mx-auto">
+        <circle cx="80" cy="80" r="70" fill="none" stroke="var(--rose)" stroke-width="1.4" stroke-dasharray="3 5"/>
+        <!-- bunny ears -->
+        <path d="M58 50 C50 20 66 8 72 30 C74 42 68 52 64 58 Z" fill="none" stroke="var(--rose)" stroke-width="2"/>
+        <path d="M102 50 C110 20 94 8 88 30 C86 42 92 52 96 58 Z" fill="none" stroke="var(--rose)" stroke-width="2"/>
+        <!-- face -->
+        <circle cx="80" cy="90" r="34" fill="none" stroke="#f0d796" stroke-width="2"/>
+        <circle cx="70" cy="86" r="2.6" fill="#f0d796"/>
+        <circle cx="90" cy="86" r="2.6" fill="#f0d796"/>
+        <path d="M72 100 Q80 106 88 100" fill="none" stroke="#f0d796" stroke-width="2" stroke-linecap="round"/>
+        <path d="M60 96 Q52 94 46 96" stroke="#f0d796" stroke-width="1.2" opacity=".6"/>
+        <path d="M100 96 Q108 94 114 96" stroke="#f0d796" stroke-width="1.2" opacity=".6"/>
+      </svg>
+    </div>
+
+    <p class="text-[var(--muted)] leading-relaxed max-w-md mx-auto text-sm md:text-base">
+      ไม่ว่าถนนสายไหนจะโหดร้ายแค่ไหน กลับมาบ้านก็ยังมีแฟนสาวคนนี้รอเสมอ
+      คนที่ทำให้หัวหน้าแก๊งใจแข็ง กลายเป็นคนใจอ่อนได้ในไม่กี่วินาที
+    </p>
+
+    <div class="hairline w-24 mx-auto mt-10" style="background:linear-gradient(90deg, transparent, var(--rose) 50%, transparent);"></div>
+    <p class="font-display text-xs tracking-[0.3em] uppercase mt-6" style="color:var(--rose);">โจจอมใจ ♥ Bunny Girl</p>
+  </div>
+</section>
+
+<!-- ============ CLOSING / TICKET ============ -->
+<section class="relative py-32 px-6">
+  <div class="max-w-xl mx-auto reveal">
+    <div class="card-noir ticket-notch relative rounded-sm px-8 py-12 text-center">
+      <p class="font-display text-[10px] tracking-[0.4em] uppercase text-[var(--gold)] mb-6">ใบรับรองเกียรติยศ · แก๊ง TMD</p>
+      <p class="font-serif italic text-2xl md:text-3xl text-[var(--gold-light)] leading-snug mb-6">
+        ขอมอบเกียรติแก่<br>“โจจอมใจ”
+      </p>
+      <p class="text-sm text-[var(--muted)] leading-relaxed mb-8">
+        ผู้ยืนหยัดครบ 1,000 ชั่วโมงในฐานะหัวหน้าแก๊ง<br>
+        แข็งแกร่งเพื่อปกป้อง อ่อนโยนเพื่อรักษา
+      </p>
+      <div class="hairline w-full my-6"></div>
+      <div class="flex justify-between items-center text-[10px] font-display tracking-[0.2em] uppercase text-[var(--muted)]">
+        <span>ร้อยเอ็ด · อีสาน</span>
+        <span class="gold-text font-bold text-sm">1,000 ชม.</span>
+        <span>แก๊ง TMD</span>
+      </div>
+    </div>
+    <p class="text-center text-[var(--muted)] text-xs mt-10 tracking-wide">— บันทึกไว้ด้วยความเคารพและความรัก —</p>
+  </div>
+</section>
+
+<script>
+  // ember particles
+  const emberBox = document.getElementById('embers');
+  const emberCount = 26;
+  for(let i=0;i<emberCount;i++){
+    const e = document.createElement('div');
+    e.className = 'ember';
+    const size = 2 + Math.random()*4;
+    e.style.width = size+'px';
+    e.style.height = size+'px';
+    e.style.left = Math.random()*100+'vw';
+    e.style.setProperty('--drift', (Math.random()*80-40)+'px');
+    e.style.animationDuration = (8+Math.random()*10)+'s';
+    e.style.animationDelay = (Math.random()*10)+'s';
+    emberBox.appendChild(e);
+  }
+
+  // scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){ en.target.classList.add('show'); }
+    });
+  }, {threshold:.15});
+  reveals.forEach(r=>io.observe(r));
+</script>
+
+</body>
+</html>
